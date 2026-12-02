@@ -1,0 +1,3 @@
+Gulzar is licensed under the SIL Open Font License, Version 1.1.
+Copyright 2021 The Gulzar Project Authors (https://github.com/googlefonts/gulzar)
+Full text: https://openfontlicense.org
