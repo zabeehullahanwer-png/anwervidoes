@@ -260,7 +260,7 @@ def finish(img, t):
     v = 1 - 0.55 * np.clip(np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (H * 0.62)) ** 2) - 0.45, 0, 1)
     a *= v[..., None]
     rng = np.random.default_rng(int(t * FPS))
-    a += rng.normal(0, 3.2, (H, W, 1))
+    a += rng.normal(0, 1.4, (H, W, 1))          # light grain: heavy grain bloats the file
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 # ---------------------------------------------------------------------------------------------- the pilot
@@ -285,7 +285,7 @@ def sample():
     cap = R.plain_text("سن عیسوی", 54, (232, 220, 196))
     out = os.path.join(R.OUT, "doc_ep1_sample.mp4")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "10M", "-bufsize", "20M",
                             "-pix_fmt", "yuv420p", os.path.join(work, "video.mp4")], stdin=subprocess.PIPE)
     n = int(dur * FPS)
     for fi in range(n):
@@ -359,7 +359,7 @@ def sample():
           "[2:a]adelay=20600|20600,volume=0.35[s];"
           "[v][w][s]amix=inputs=3:normalize=0,atrim=0:" + str(dur) + ",afade=t=out:st=" + str(dur - 1.2) + ":d=1.2[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vo, "-i", amb, "-i", whoosh, "-i", os.path.join(work, "video.mp4"),
-                    "-filter_complex", fc, "-map", "3:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-filter_complex", fc, "-map", "3:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
                     "-movflags", "+faststart", out], check=True)
     print(out)
 
