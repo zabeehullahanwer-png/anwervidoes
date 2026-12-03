@@ -197,6 +197,28 @@ SHOTS = [
 ]
 VO_LEN = 34.0
 SPARK = (3463, 0.5)
+# alternative narration (VOICE=gen): the same cut retimed to it by a piecewise-linear warp of voice time
+GEN = os.environ.get("VOICE") == "gen"
+GEN_PAD = 0.9                                   # silence before the generated voice, like the original's lead-in
+WARP = [(0.0, 0.0), (0.98, 0.9), (5.28, 5.26), (9.86, 11.30), (15.30, 17.02), (17.82, 19.76), (20.40, 23.58),
+        (25.34, 27.94), (27.90, 30.52), (29.38, 32.78), (30.76, 33.62), (34.0, 36.6)]
+if GEN:
+    VO_LEN = 36.6
+
+
+def warp_fwd(v):
+    """original voice time -> output voice time"""
+    if not GEN:
+        return v
+    xs, ys = zip(*WARP)
+    return float(np.interp(v, xs, ys))
+
+
+def warp_inv(v):
+    if not GEN:
+        return v
+    xs, ys = zip(*WARP)
+    return float(np.interp(v, ys, xs))
 
 
 def shot_frame(sh, vt):
@@ -242,7 +264,7 @@ def frame(t):
             nxt = vo_frame(0.0)
             img = Image.blend(img, nxt, M.ease((t - (TITLE - 0.35)) / 0.35))
         return M.finish(img, t)
-    return M.finish(vo_frame(t - TITLE), t)
+    return M.finish(vo_frame(warp_inv(t - TITLE)), t)
 
 # ---------------------------------------------------------------------------------------------- sound
 
@@ -298,13 +320,14 @@ def sound(dur, work):
         bed[i:j] += s[:j - i] * g
     put("impact.wav", 0.25, 0.55)
     put("whoosh.wav", TITLE - 0.55, 0.35)
+    f = warp_fwd
     for s0 in [3.6, 5.3, 9.3, 14.6, 20.4, 22.6, 27.3, 31.6]:
-        put("swoosh.wav" if s0 in (9.3, 31.6) else "whoosh.wav", TITLE + s0 - 0.30, 0.22)
-    put("impact.wav", TITLE + 17.3, 0.40)
-    put("riser.wav", TITLE + 25.9, 0.30)
+        put("swoosh.wav" if s0 in (9.3, 31.6) else "whoosh.wav", TITLE + f(s0) - 0.30, 0.22)
+    put("impact.wav", TITLE + f(17.3), 0.40)
+    put("riser.wav", TITLE + f(27.3) - 1.4, 0.30)
     for k in range(6):                                        # clock ticks as the years roll back
-        put("softtick.wav", TITLE + 27.7 + k * 0.42, 0.35)
-    put("impact.wav", TITLE + 30.2, 0.45)
+        put("softtick.wav", TITLE + f(27.7 + k * 0.42), 0.35)
+    put("impact.wav", TITLE + f(30.2), 0.45)
     path = os.path.join(work, "bed.wav")
     write_wav(path, bed)
     return path
@@ -319,7 +342,7 @@ def main():
             frame(t).save(os.path.join(work, f"p_{t:.1f}.jpg"), quality=88)
         return
     dur = TITLE + VO_LEN
-    vid = os.path.join(work, "pilot_video.mp4")
+    vid = os.path.join(work, "pilot_video_gen.mp4" if GEN else "pilot_video.mp4")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
                             "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
@@ -335,14 +358,14 @@ def main():
     enc.stdin.close()
     enc.wait()
     bed = sound(dur, work)
-    vo = os.path.join(ROOT, "videos", "raw", "ep1_sample_vo.mp3")
-    d = int(TITLE * 1000)
+    vo = os.path.join(ROOT, "videos", "raw", "ep1_sample_vo_generated.mp3" if GEN else "ep1_sample_vo.mp3")
+    d = int((TITLE + (GEN_PAD if GEN else 0)) * 1000)
     fc = (f"[0:a]highpass=f=70,afftdn=nf=-30,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=200,"
           f"loudnorm=I=-16:TP=-1.5,aresample={SR},adelay={d},apad,asplit[v][vk];"
           f"[1:a]aresample={SR},volume=0.9[b];[b][vk]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=300[bd];"
           f"[v][bd]amix=inputs=2:normalize=0,atrim=0:{dur},afade=t=out:st={dur - 1.2}:d=1.2,"
           f"aformat=channel_layouts=stereo[a]")
-    out = os.path.join(R.OUT, "doc_ep1_pilot.mp4")
+    out = os.path.join(R.OUT, "doc_ep1_pilot_voice2.mp4" if GEN else "doc_ep1_pilot.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vo, "-i", bed, "-i", vid, "-filter_complex", fc,
                     "-map", "2:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", str(SR),
                     "-movflags", "+faststart", out], check=True)
