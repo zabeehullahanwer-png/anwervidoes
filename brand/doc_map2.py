@@ -321,14 +321,18 @@ def caps(txt, size, fill, spacing=0.22, path=None):
     return im
 
 
-def title_card(t, dur):
-    """cinematic opening: Arabic book title, the episode name in gold, English small caps, gold rules"""
-    cv = Image.new("RGBA", (W, H), (5, 9, 16, 255))
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    k = np.clip(1 - np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2) * 1.6, 0, 1)
-    a = np.asarray(cv).astype(np.float32)
-    a[..., :3] += k[..., None] * np.array([30, 22, 10])
-    cv = Image.fromarray(a.astype(np.uint8), "RGBA")
+def title_card(t, dur, bg=None):
+    """cinematic opening: Arabic book title, the episode name in gold, English small caps, gold rules.
+    `bg`: an optional RGBA frame (e.g. footage) to set the title over."""
+    if bg is None:
+        cv = Image.new("RGBA", (W, H), (5, 9, 16, 255))
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        k = np.clip(1 - np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - H / 2) / H) ** 2) * 1.6, 0, 1)
+        a = np.asarray(cv).astype(np.float32)
+        a[..., :3] += k[..., None] * np.array([30, 22, 10])
+        cv = Image.fromarray(a.astype(np.uint8), "RGBA")
+    else:
+        cv = bg.copy()
     rng = np.random.default_rng(1)
     d = ImageDraw.Draw(cv)
     for i in range(140):                                   # drifting gold dust
