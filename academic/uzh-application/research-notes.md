@@ -39,12 +39,14 @@ Source: www.aoi.uzh.ch (Islamic Studies pages, staff pages, Prof. Sauer's CV and
   - "Islamische Selbst-Bilder" (2020).
 - **South Asia link:** attended the Urdu Summer School, South Asia Institute Heidelberg, in 2021.
 
-## Topic fit (proposed)
-1. **Recommended.** "Writing loss as heritage: Abul Hasan Ali Nadwi's *Madha khasira al-'alam bi-inhitat al-muslimin* and the making of an Islamic civilizational turath between South Asia and the Arab world".
-   This connects with Sauer's turath, apologetics and heritage-formation work and with Dennerlein's reform movements and politics of memory.
-2. "The madrasa book as living heritage: Dars-i Nizami textbooks, commentaries and lithographs as material and memorial culture".
-3. "Pilgrimage memory between Saudi heritage policy and South Asian pilgrims", which continues Sauer's Hajj project.
-4. "Turath on screen: Arab and South Asian ulama on YouTube".
+## Possible topics (derived from the website, not yet chosen)
+- A. Heritage and turath: apologetics as heritage; how "tradition" is canonised; manuscript collections and provenance.
+- B. Material religion: pilgrimage objects and memory; mosque, shrine and calligraphy heritage; Hajj heritage policy.
+- C. Books and knowledge cultures: madrasa textbooks, commentaries, lithograph prints; libraries as memory.
+- D. Quran and tafsir: a verse's exegesis across pre-modern and modern tafsir; tafsir as heritage.
+- E. Reform and memory: modern reformist thinkers (e.g. Rashid Rida) and the politics of memory.
+- F. Digital heritage: ulama on YouTube; digitised manuscripts; social media and heritage claims.
+- G. Law and society: family law, fatwa, custom ('urf) as living normative heritage.
 
 ## To verify
 - That Sayyid Qutb wrote the introduction to the first Arabic edition of Madha khasira (Cairo, c. 1950).
