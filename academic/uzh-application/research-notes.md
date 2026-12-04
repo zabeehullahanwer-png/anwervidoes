@@ -77,3 +77,17 @@ Source: www.aoi.uzh.ch (Islamic Studies pages, staff pages, Prof. Sauer's CV and
   - Gendered Memories in MENA (2012).
 - **South–South Linkages in Islam:** co-edited with Dietrich Reetz, CSSAAME 27/1, 2007. This is a bridge to South Asia.
 - **Approach:** socio-historical, on courts, codes, fatwas and archives, with gender and postcolonial theory. It is not normative fiqh.
+
+## 'Urf and social change: literature check (2026-12-04)
+- **Existing work:**
+  - Shabana, *Custom in Islamic Law and Legal Theory* (Palgrave 2010).
+  - Laldin, Edinburgh PhD 1995 (theory and application of 'urf).
+  - A UCT dissertation on 'urf and the hierarchy of sources.
+  - Studies of Ibn 'Abidin's *Nashr al-'urf*.
+  - An edited volume treating "Islamic heritage" as a negotiated construct (Springer).
+  - To verify: Libson 1997 (ILS) and Hallaq 2001.
+- **Gap:** no study found that reads 'urf through Critical Heritage Studies (which custom becomes "Islamic heritage", who decides, and how codification freezes it).
+- **Candidate topics:**
+  1. Haqq al-kadd wa-l-si'aya (Souss custom, Maliki fatwas, Mudawwana 2004). This fits both chairs, Morocco and heritage. Verify the article number.
+  2. Custom as heritage: from Ibn 'Abidin's *Nashr al-'urf* to the Ottoman Majalla (arts. 36–45) and modern codes.
+  3. Madrasa book as heritage: Arabic commentaries between Cairo and India (Dars-i Nizami).
