@@ -51,3 +51,29 @@ Source: www.aoi.uzh.ch (Islamic Studies pages, staff pages, Prof. Sauer's CV and
 ## To verify
 - That Sayyid Qutb wrote the introduction to the first Arabic edition of Madha khasira (Cairo, c. 1950).
 - The exact year and publisher of the first Arabic edition.
+
+## Prof. Bettina Dennerlein: "Islamic law and social change" (from her publication list PDF)
+- **PhD book:** Islamisches Recht und sozialer Wandel in Algerien. It covers the personal status law (family law) since 1962. Klaus Schwarz, 1998.
+- **Monograph:** Religion als Reform: Islah und Gesellschaft in Marokko 1830–1912 (ZMO Studien 35, 2018).
+- **Family law and courts:**
+  - "'Legalizing' the Family: Algerian courts 1963–1990" (Continuity and Change, 2001).
+  - "Changing Conceptions of Marriage in Algerian Personal Status Law" (1999).
+  - "Le social dans le droit": personal status in the Egyptian Supreme Constitutional Court (1999).
+  - "Writing Against Islamic Dramas: rethinking Islamic family law" (Asiatische Studien, 2010).
+  - "Family and the State" (Routledge Handbook, 2023).
+  - "Shifting Family Patterns" (Oxford Handbook, 2020).
+- **Religious authority:**
+  - Bay'a in 19th-c. Morocco (Die Welt des Islams, 2001).
+  - al-Kattani (Brill, 2006).
+  - The "people of Fes" consultation of 1886 (2001).
+  - Ahmad al-Nasiri and reform (2009).
+- **Women's rights in Islamic language:**
+  - "Contested Genderscapes" (2018).
+  - Al-Qaradawi on sexuality and the 'Islamic family' (JAIS, 2017).
+  - 'A'isha 'Abd al-Rahman (2025).
+  - Religious governance and women's public participation in Morocco (2026).
+- **Memory:**
+  - The Moroccan Equity and Reconciliation Commission (2012).
+  - Gendered Memories in MENA (2012).
+- **South–South Linkages in Islam:** co-edited with Dietrich Reetz, CSSAAME 27/1, 2007. This is a bridge to South Asia.
+- **Approach:** socio-historical, on courts, codes, fatwas and archives, with gender and postcolonial theory. It is not normative fiqh.
