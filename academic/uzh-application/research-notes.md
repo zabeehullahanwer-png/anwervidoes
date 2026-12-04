@@ -91,3 +91,27 @@ Source: www.aoi.uzh.ch (Islamic Studies pages, staff pages, Prof. Sauer's CV and
   1. Haqq al-kadd wa-l-si'aya (Souss custom, Maliki fatwas, Mudawwana 2004). This fits both chairs, Morocco and heritage. Verify the article number.
   2. Custom as heritage: from Ibn 'Abidin's *Nashr al-'urf* to the Ottoman Majalla (arts. 36–45) and modern codes.
   3. Madrasa book as heritage: Arabic commentaries between Cairo and India (Dars-i Nizami).
+
+## Topic chosen from the job ad and the department profile only (not from chat history)
+- **What the ad asks for:**
+  - The topic must be relevant to Critical Heritage Studies.
+  - A focus on the Arab world and very good Arabic.
+  - Another SWANA language is a plus.
+  - Teaching in German or English.
+  - Admin experience.
+  - A 5-page abstract and a motivation letter.
+- **Panel signals:**
+  - Sauer's MJCC 2022 "An Early Media Transition in the Middle East".
+  - Sauer's "Books as memory devices / literary archive" (2018).
+  - Sauer's "Apologetics and turath ... research ethics" (work in progress).
+  - Sauer's digital-humanities training (2021–22).
+  - Van den Bossche was a postdoc in the KITAB project (OpenITI, built partly from Shamela).
+  - Zahren works on Saudi digital culture.
+  - The Museum Rietberg partnership.
+- **Top pick:** "Turath in the Machine: al-Maktaba al-Shamila and the Digital Remaking of Islamic Textual Heritage (2005–present)".
+  - Shamela launched on scholars' forums in 2005 with 969 books, moved to shamela.ws in 2007, and has been sponsored by a Riyadh da'wa centre since 2012 (KITAB blog, Verkinderen 2020).
+  - No peer-reviewed monograph on Shamela as heritage-making was found.
+- **Alternatives:**
+  - Makkah heritage under Vision 2030 (the Hira Cultural District opened 29 Jan 2023).
+  - The UNESCO Arabic calligraphy inscription (2021, 16 Arab states, Saudi-led).
+  - 'Urf as heritage (Morocco).
