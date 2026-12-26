@@ -34,8 +34,9 @@
 /* footer */
 #foot{left:0;top:1128px}
 #fw{right:58px;top:1176px;font-size:128px;color:var(--paper)}
-#ft{right:330px;top:1186px;color:#fff;font-size:31px;line-height:2.1;white-space:nowrap}#ft small{display:block;font-size:25px;line-height:2;font-weight:400;color:#cfd6db}
-#btn{left:56px;top:1206px;width:318px;height:96px;border-radius:48px;background:var(--gold);color:var(--ink);font-size:38px;line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:10px}
+#wa{right:304px;top:1212px;width:74px;height:74px}
+#ft{right:396px;top:1186px;color:#fff;font-size:32px;line-height:2.1;white-space:nowrap}#ft small{display:block;font-size:25px;line-height:2;font-weight:400;color:#cfd6db}
+#btn{left:50px;top:1206px;width:296px;height:96px;border-radius:48px;background:var(--gold);color:var(--ink);font-size:38px;line-height:1;display:flex;align-items:center;justify-content:center;padding-bottom:10px}
 </style></head><body>
 <svg id="pat" class="a" width="1080" height="1350"><defs>
  <pattern id="kh" width="120" height="120" patternUnits="userSpaceOnUse"><g fill="none" stroke="#CDBB92" stroke-width="2"><rect x="30" y="30" width="60" height="60"/><rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)"/><path d="M60 0V17.6M60 102.4V120M0 60H17.6M102.4 60H120M0 0L30 30M120 0L90 30M0 120L30 90M120 120L90 90"/></g></pattern>
@@ -54,12 +55,13 @@
 <div id="badge" class="a"></div>
 <div id="grid" class="a"></div>
 <svg id="foot" class="a" width="1080" height="222" viewBox="0 0 1080 222"><defs><filter id="rg" x="-10%" y="-30%" width="120%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012 .06" numOctaves="4" seed="11"/><feDisplacementMap in="SourceGraphic" scale="34"/></filter></defs><path filter="url(#rg)" d="M-60 40C200 20 420 46 640 30S960 24 1140 40V330H-60Z" fill="#13212E"/></svg>
-<div id="fw" class="a wm">المداد</div><div id="ft" class="a"></div><div id="btn" class="a">ابھی آرڈر کریں</div>
+<div id="fw" class="a wm">المداد</div><svg id="wa" class="a" viewBox="0 0 64 64"><path d="M32 4a28 28 0 0 0-24.300 41.900L4 60l14.500-3.700A28 28 0 1 0 32 4z" fill="#25A85A" stroke="#fff" stroke-width="3.500"/><path d="M23.500 17.500c-1.500 0-4.500 2-4.500 6.500 0 9 12 21 21 21 4.500 0 6.500-3 6.500-4.500v-2.600l-7.600-3.700-3.300 3.800c-4-1.600-7.500-5.100-9.100-9.100l3.800-3.300-3.700-7.600z" fill="#fff"/></svg>
+<div id="ft" class="a"></div><div id="btn" class="a">ابھی آرڈر کریں</div>
 <script>
 // ?price=…&contact=…  fill the badge and the footer once they are known
 const q=new URLSearchParams(location.search),$=i=>document.getElementById(i),price=q.get('price'),ct=q.get('contact');
 const P=[['ترجمہ، تفسیر و تجوید','پارہ عم، فوائدِ مکیہ'],['حدیث، لغت و انشاء','زاد الطالبین، القراءۃ الراشدہ، معلم الانشاء'],['فقہ','مختصر القدوری'],['صرف','علم الصیغہ مع خاصیاتِ ابواب'],['نحو','ہدایۃ النحو'],['منطق','تیسیر المنطق، مرقاۃ']];
 $('grid').innerHTML=P.map((p,i)=>`<div class="p"><i class="k" style="font-style:normal">${i+1}</i><div><b>${p[0]}</b><span>${p[1]}</span></div></div>`).join('');
 $('badge').innerHTML=price?`<div style="top:26px;font-size:20px;line-height:2">طلبہ کے لیے صرف</div><div class="n" style="top:70px;font-size:66px;line-height:1.1">${price}</div><div style="top:136px;font-size:26px;line-height:2">روپے</div>`:`<div style="top:18px;font-size:26px;line-height:2">امتحان</div><div style="top:62px;font-size:42px;line-height:1.75"><span class="n" style="font-size:60px">9</span> جنوری</div><div style="top:138px;font-size:25px;line-height:2">سے شروع</div>`;
-$('ft').innerHTML=ct?`<span class="n" style="font-size:33px;line-height:1.7">${ct}</span><small>واٹس ایپ پر آرڈر کریں</small>`:`پیج پر میسج بھیجیں<small>درجہ ثانیہ نوٹس کے لیے</small>`;
+$('ft').innerHTML=ct?`<span class="n" style="font-size:33px;line-height:1.7">${ct}</span><small>واٹس ایپ پر میسج کریں</small>`:`واٹس ایپ پر میسج کریں<small>درجہ ثانیہ کے نوٹس کے لیے</small>`;
 </script></body></html>
